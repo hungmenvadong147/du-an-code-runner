@@ -1,0 +1,15 @@
+{
+  "name": "elearning-platform",
+  "version": "1.0.0",
+  "description": "E-Learning Platform with Code Runner",
+  "scripts": {
+    "install:all": "cd frontend && npm install && cd ../backend && npm install",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && npm run build"
+  },
+  "keywords": ["elearning", "code-runner", "react", "express"],
+  "author": "",
+  "license": "MIT"
+}
