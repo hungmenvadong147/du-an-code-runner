@@ -7,7 +7,9 @@
     "dev:frontend": "cd frontend && npm run dev",
     "dev:backend": "cd backend && npm run dev",
     "build:frontend": "cd frontend && npm run build",
-    "build:backend": "cd backend && npm run build"
+    "build:backend": "cd backend && npm run build",
+    "build": "npm run build:backend",
+    "start": "cd backend && npm start"
   },
   "keywords": ["elearning", "code-runner", "react", "express"],
   "author": "",

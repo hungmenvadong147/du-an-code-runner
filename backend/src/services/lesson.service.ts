@@ -116,17 +116,17 @@ class LessonService {
       return null;
     }
 
-    // Merge exampleCode nếu có
-    if (updates.exampleCode) {
-      updates.exampleCode = {
-        ...this.lessons[index].exampleCode,
-        ...updates.exampleCode
-      };
-    }
+    // Merge exampleCode nếu có - đảm bảo tất cả fields đều có giá trị
+    const mergedExampleCode = updates.exampleCode ? {
+      javascript: updates.exampleCode.javascript ?? this.lessons[index].exampleCode.javascript,
+      python: updates.exampleCode.python ?? this.lessons[index].exampleCode.python,
+      cpp: updates.exampleCode.cpp ?? this.lessons[index].exampleCode.cpp
+    } : this.lessons[index].exampleCode;
 
     this.lessons[index] = {
       ...this.lessons[index],
       ...updates,
+      exampleCode: mergedExampleCode,
       updatedAt: new Date()
     };
 
